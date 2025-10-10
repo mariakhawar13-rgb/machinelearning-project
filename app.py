@@ -1,6 +1,7 @@
 import streamlit as st
 import pickle
 
+
 st.title("ML-project with streamlit")
 
 st.set_page_config(page_title="ML-project with streamlit", page_icon=":tada:", layout="wide")
