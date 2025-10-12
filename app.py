@@ -1,5 +1,6 @@
 import streamlit as st
 import pickle
+import os
 
 
 st.title("ML-project with streamlit")
@@ -14,10 +15,13 @@ st.set_page_config(page_title="ML-project with streamlit", page_icon=":tada:", l
 #scaler=StandardScaler()
 #X_train=scaler.fit_transform(X_train)
 #X_test=scaler.transform(X_test)
+model_path='log_reg.pkl'
 
-with open('log_reg.pkl', 'rb') as file:
+with open(model_path, 'rb') as file:
     model = pickle.load(file)
 
+    st.write("Model Loaded Successfully")
+    st.write(model)
 
     age = st.number_input("Age", min_value=0, max_value=120)
     blood_pressure = st.number_input("Blood Pressure", min_value=0, max_value=500, step=1)
